@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Meu Remédio Divisópolis</title>
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2bbbad">
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .item {
+            background: white;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+        }
+
+        .disponivel {
+            color: green;
+        }
+
+        .falta {
+            color: red;
+        }
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Meu Remédio Divisópolis</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        #loading {
+            text-align: center;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        .item {
+            background: white;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .item:hover {
+            transform: scale(1.02);
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+    
+            text-align: center;
+            opacity: 0.7;
+            font-size: 12px;
+
+            background: rgba(255, 255, 255, 0.8);
+            padding: 8px 15px;
+            border-radius: 20px;
+
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div style="text-align:center;">
+        <img src="./topo.png" style="width:100%; max-width:900px; height:auto; display:block; margin:auto; border-radius:10px;">
+    </div>
+
+    <button onclick="abrirAdmin()">Admin</button>
+
+    <input type="text" id="busca" placeholder="Buscar medicamento...">
+
+    <div style="margin-bottom:10px;">
+        <button onclick="filtrarStatus('todos')">Todos</button>
+        <button onclick="filtrarStatus('Disponível')">Disponível</button>
+        <button onclick="filtrarStatus('Em falta')">Em falta</button>
+    </div>
+
+    <div id="admin" style="display:none; margin-top:20px;">
+        <h2>Painel Admin</h2>
+
+        <input type="text" id="email" placeholder="Email">
+        <input type="password" id="senha" placeholder="Senha">
+
+        <button onclick="login()">Entrar</button>
+    </div>
+
+    <div id="loading">Carregando medicamentos...</div>
+    <div id="lista"></div>
+
+    <div class="footer">
+        <img src="./logo.png" style="width:60px; display:block; margin:10px auto;">
+        Desenvolvido por @alves.fharley8
+    </div>
+
+</body>
+</html>
+
+<script>
+const SUPABASE_URL = "https://cxxszoumbtkiblhsloaa.supabase.co";
+const SUPABASE_KEY = "sb_publishable_llJMC7hwi7aYWKtEXLwKTw_eUoNCalI";
+
+let medicamentos = [];
+let filtroStatus = "todos";
+let modoAdmin = false;
+
+// ================= CARREGAR LISTA =================
+async function carregarMedicamentos() {
+
+    document.getElementById("loading").style.display = "block";
+
+    const response = await fetch(
+        `${SUPABASE_URL}/rest/v1/medicamentos?select=medicamento,apresentacao,status&order=medicamento.asc`,
+        {
+            headers: {
+                "apikey": SUPABASE_KEY,
+                "Content-Type": "application/json"
+            }
+        }
+    );
+
+    medicamentos = await response.json();
+
+    document.getElementById("loading").style.display = "none";
+
+    renderizarLista(medicamentos);
+}
+
+// ================= RENDER =================
+function renderizarLista(listaDados) {
+    const lista = document.getElementById("lista");
+    lista.innerHTML = "";
+
+    listaDados.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "item";
+
+        if (modoAdmin) {
+            div.style.cursor = "pointer";
+
+            div.onclick = () => {
+                alterarStatus(item);
+            };
+        }
+
+        const classe = item.status === "Disponível" ? "disponivel" : "falta";
+
+        div.innerHTML = `
+            <strong>${item.medicamento}</strong><br>
+            ${item.apresentacao}<br>
+            <span class="${classe}">Status: ${item.status}</span>
+        `;
+
+        lista.appendChild(div);
+    });
+}
+
+// ================= BUSCA =================
+document.getElementById("busca").addEventListener("input", function() {
+    aplicarFiltros();
+});
+
+// ================= ADMIN =================
+function abrirAdmin() {
+    const admin = document.getElementById("admin");
+
+    if (admin.style.display === "none") {
+        admin.style.display = "block";
+    } else {
+        admin.style.display = "none";
+    }
+}
+
+function filtrarStatus(status) {
+    filtroStatus = status;
+    aplicarFiltros();
+}
+
+function logout() {
+
+    token = null;
+    modoAdmin = false;
+
+    // 🔥 limpar dados salvos
+    localStorage.removeItem("email");
+    localStorage.removeItem("senha");
+
+    // 🔥 resetar painel admin
+    document.getElementById("admin").innerHTML = `
+        <h2>Painel Admin</h2>
+
+        <input type="text" id="email" placeholder="Email">
+        <input type="password" id="senha" placeholder="Senha">
+
+        <button onclick="login()">Entrar</button>
+    `;
+
+    alert("Logout realizado");
+
+    // 🔥 atualizar lista (remove modo admin)
+    renderizarLista(medicamentos);
+}
+
+function aplicarFiltros() {
+
+    const texto = document.getElementById("busca").value.toLowerCase();
+
+    let filtrados = medicamentos;
+
+    // 🔎 filtro por busca
+    if (texto) {
+        filtrados = filtrados.filter(item =>
+            item.medicamento.toLowerCase().includes(texto) ||
+            item.apresentacao.toLowerCase().includes(texto)
+        );
+    }
+
+    // 🎯 filtro por status
+    if (filtroStatus !== "todos") {
+        filtrados = filtrados.filter(item =>
+            item.status === filtroStatus
+        );
+    }
+
+    renderizarLista(filtrados);
+}
+
+// ================= LOGIN =================
+async function login() {
+
+    const email = document.getElementById("email").value;
+    const senha = document.getElementById("senha").value;
+
+    const response = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+        method: "POST",
+        headers: {
+            "apikey": SUPABASE_KEY,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            email: email,
+            password: senha
+        })
+    });
+
+    const data = await response.json();
+
+    if (data.access_token) {
+        token = data.access_token;
+        modoAdmin = true;
+
+        localStorage.setItem("email", email);
+        localStorage.setItem("senha", senha);
+        
+        alert("Login realizado com sucesso!");
+
+        document.getElementById("admin").innerHTML = `
+            <h2>Painel Admin</h2>
+            <p>Logado com sucesso ✅</p>
+            <button onclick="logout()">Sair</button>
+        `;
+
+        renderizarLista(medicamentos);
+
+    } else {
+        alert(data.error_description || "Erro no login");
+    }
+}
+
+carregarMedicamentos();
+
+const emailSalvo = localStorage.getItem("email");
+const senhaSalva = localStorage.getItem("senha");
+
+if (emailSalvo && senhaSalva) {
+    document.getElementById("email").value = emailSalvo;
+    document.getElementById("senha").value = senhaSalva;
+    login();
+}
+
+async function alterarStatus(item) {
+
+    if (!token) {
+        alert("Você precisa estar logado");
+        return;
+    }
+
+    const novo = item.status === "Disponível" ? "Em falta" : "Disponível";
+
+    const med = encodeURIComponent(item.medicamento);
+    const ap = encodeURIComponent(item.apresentacao);
+
+    const response = await fetch(
+        `${SUPABASE_URL}/rest/v1/medicamentos?medicamento=eq.${med}&apresentacao=eq.${ap}`,
+        {
+            method: "PATCH",
+            headers: {
+                "apikey": SUPABASE_KEY,
+                "Authorization": `Bearer ${token}`,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                status: novo
+            })
+        }
+    );
+
+    if (response.ok) {
+
+        // 🔥 Atualização instantânea (igual app)
+        item.status = novo;
+        renderizarLista(medicamentos);
+
+    } else {
+        alert("Erro ao atualizar status");
+    }
+}
+
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js")
+        .then(() => console.log("Service Worker registrado"));
+}
+
+</script>
+
+</body>
+</html>
