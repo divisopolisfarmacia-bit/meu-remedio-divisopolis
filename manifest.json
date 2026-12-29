@@ -3,8 +3,8 @@
   "short_name": "Remédios",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#f5f5f5",
-  "theme_color": "#2bbbad",
+  "background_color": "#F3F6FB",
+  "theme_color": "#12499E",
   "icons": [
     {
       "src": "icon.png",

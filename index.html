@@ -1,358 +1,261 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <title>Meu Remédio Divisópolis</title>
-
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#2bbbad">
-
-    <style>
-        body {
-            font-family: Arial;
-            margin: 0;
-            padding: 20px;
-            background: #f5f5f5;
-        }
-
-        h1 {
-            text-align: center;
-        }
-
-        input {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 10px;
-            font-size: 16px;
-        }
-
-        .item {
-            background: white;
-            padding: 10px;
-            margin-bottom: 8px;
-            border-radius: 8px;
-        }
-
-        .disponivel {
-            color: green;
-        }
-
-        .falta {
-            color: red;
-        }
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>Meu Remédio Divisópolis</title>
-
-    <style>
-        body {
-            font-family: Arial;
-            margin: 0;
-            padding: 20px;
-            background: #f5f5f5;
-        }
-
-        #loading {
-            text-align: center;
-            margin: 10px;
-            font-weight: bold;
-        }
-
-        .item {
-            background: white;
-            padding: 10px;
-            margin-bottom: 8px;
-            border-radius: 8px;
-            transition: 0.2s;
-        }
-
-        .item:hover {
-            transform: scale(1.02);
-        }
-
-        .footer {
-            position: fixed;
-            bottom: 10px;
-            left: 50%;
-            transform: translateX(-50%);
-    
-            text-align: center;
-            opacity: 0.7;
-            font-size: 12px;
-
-            background: rgba(255, 255, 255, 0.8);
-            padding: 8px 15px;
-            border-radius: 20px;
-
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meu Remédio Divisópolis</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#12499E">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F3F6FB;color:#14213D;font:16px/1.4 Figtree,Arial,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:720px;margin:auto;padding:16px 20px 32px}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{min-height:48px;padding:0 16px;border:2px solid transparent;border-radius:16px;font-weight:800;cursor:pointer;background:#fff}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+.verde{background:#007A40;color:#fff}.azul{background:#12499E;color:#fff}
+.borda{border-color:#12499E;color:#12499E}.perigo{background:#FDECEA;color:#B3261E}
+.link{background:none;color:#12499E;padding:0 4px}
+input,select{width:100%;min-height:52px;padding:0 16px;border:1px solid #AFBDD6;border-radius:16px;background:#fff}
+label{display:block;font-weight:600;margin:12px 0 6px}
+.pilha{display:flex;flex-direction:column;gap:12px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+h2{margin:0;font-size:24px}
+#inicio{text-align:center}
+.marca{display:block;width:min(280px,75%);height:230px;object-fit:contain;margin:8px auto;animation:entra 1s ease-out,flutua 5s ease-in-out 1s infinite}
+h1{margin:0 0 20px;font-weight:900;line-height:1;letter-spacing:-1.5px;animation:surge .9s ease-out}
+h1 span{display:block}
+.t1{font-size:clamp(40px,12vw,60px);padding-bottom:6px;background:linear-gradient(100deg,#12499E 35%,#2F7BE0 50%,#12499E 65%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 4s linear infinite}
+.t2{font-size:clamp(23px,7vw,34px);color:#007A40;letter-spacing:5px;text-transform:uppercase}
+.frase{font-size:19px;font-weight:600;max-width:420px;margin:0 auto 24px}
+.inicio-botoes{max-width:420px;margin:auto}
+footer{margin-top:28px;font-size:13px;color:#4A5875}
+.filtros{display:flex;gap:4px;padding:4px;margin:12px 0;background:#E2E9F5;border-radius:18px}
+.filtros button{flex:1;padding:0 6px;background:none}
+.filtros button[aria-pressed=true]{background:#12499E;color:#fff}
+.lista{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 14px #12499e14;display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere}
+.card small{color:#4A5875;font-size:14px}
+.linha{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.linha button{min-height:44px;font-weight:600;border-color:#C5D0E3}
+.linha .perigo{border-color:transparent}
+.selo{padding:6px 12px;border-radius:99px;font-size:13px;font-weight:800;background:#E3F5EC;color:#007A40}
+.selo.falta{background:#FDECEA;color:#B3261E}
+.aviso{grid-column:1/-1;text-align:center;padding:32px 12px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:480px;margin:auto;background:#14213D;color:#fff;padding:14px 16px;border-radius:14px;text-align:center}
+dialog{border:0;border-radius:20px;padding:22px;width:min(360px,90vw);color:#14213D}
+dialog::backdrop{background:#14213d99}
+dialog div{display:flex;gap:8px;justify-content:flex-end}
+@keyframes flutua{50%{transform:translateY(-10px)}}
+@keyframes surge{from{opacity:0;transform:translateY(20px)}}
+@keyframes entra{from{opacity:0;transform:scale(.75)}}
+@keyframes brilho{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
 </head>
-
 <body>
+<main>
+<section id="inicio">
+  <img class="marca" src="simbolo.png" alt="">
+  <h1><span class="t1">Meu Remédio</span> <span class="t2">Divisópolis</span></h1>
+  <p class="frase">Disponibilidade de medicamentos na palma da mão do profissional de saúde.</p>
+  <div class="pilha inicio-botoes">
+    <button class="verde" data-ir="lista">Ver medicamentos</button>
+    <button class="borda" data-ir="admin">Acesso do administrador</button>
+  </div>
+  <footer>Desenvolvido por @alves.fharley8</footer>
+</section>
 
-    <div style="text-align:center;">
-        <img src="./topo.png" style="width:100%; max-width:900px; height:auto; display:block; margin:auto; border-radius:10px;">
-    </div>
+<section id="lista" hidden>
+  <header><h2>Medicamentos</h2><button class="link" data-ir="inicio">Início</button></header>
+</section>
 
-    <button onclick="abrirAdmin()">Admin</button>
+<section id="login" hidden>
+  <header><h2>Administrador</h2><button class="link" data-ir="inicio">Início</button></header>
+  <img src="logo.png" alt="Meu Remédio Divisópolis" width="140" height="140" style="display:block;margin:auto">
+  <form id="fLogin" class="pilha">
+    <div><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div>
+    <div><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" required></div>
+    <button class="azul">Entrar</button>
+  </form>
+</section>
 
-    <input type="text" id="busca" placeholder="Buscar medicamento...">
+<section id="painel" hidden>
+  <header><h2>Painel</h2><span><button class="link" data-ir="inicio">Início</button> <button class="link" id="sair">Sair</button></span></header>
+  <div class="pilha" style="margin-bottom:12px"><button class="verde" data-ir="novo">Adicionar medicamento</button></div>
+</section>
 
-    <div style="margin-bottom:10px;">
-        <button onclick="filtrarStatus('todos')">Todos</button>
-        <button onclick="filtrarStatus('Disponível')">Disponível</button>
-        <button onclick="filtrarStatus('Em falta')">Em falta</button>
-    </div>
+<section id="novo" hidden>
+  <header><h2>Novo medicamento</h2><button class="link" data-ir="admin">Cancelar</button></header>
+  <form id="fNovo">
+    <label for="nMed">Medicamento</label><input id="nMed" required>
+    <label for="nAp">Apresentação</label><input id="nAp" required placeholder="Ex.: 500 mg comprimido">
+    <label for="nCat">Categoria (opcional)</label><input id="nCat" list="cats"><datalist id="cats"></datalist>
+    <label for="nSt">Situação</label><select id="nSt"><option>Disponível</option><option>Em falta</option></select>
+    <div class="pilha" style="margin-top:20px"><button class="azul">Salvar medicamento</button></div>
+  </form>
+</section>
 
-    <div id="admin" style="display:none; margin-top:20px;">
-        <h2>Painel Admin</h2>
+<div id="consulta" hidden>
+  <input id="busca" type="search" placeholder="Buscar medicamento" aria-label="Buscar medicamento">
+  <div class="filtros">
+    <button data-f="todos" aria-pressed="true">Todos</button>
+    <button data-f="Disponível" aria-pressed="false">Disponível</button>
+    <button data-f="Em falta" aria-pressed="false">Em falta</button>
+  </div>
+  <div class="lista" id="cartoes"></div>
+</div>
+</main>
+<div id="toast" role="status" hidden></div>
+<dialog id="conf"><form method="dialog"><p id="confTexto"></p><div><button value="nao" class="borda">Cancelar</button><button value="sim" class="azul">Confirmar</button></div></form></dialog>
 
-        <input type="text" id="email" placeholder="Email">
-        <input type="password" id="senha" placeholder="Senha">
-
-        <button onclick="login()">Entrar</button>
-    </div>
-
-    <div id="loading">Carregando medicamentos...</div>
-    <div id="lista"></div>
-
-    <div class="footer">
-        <img src="./logo.png" style="width:60px; display:block; margin:10px auto;">
-        Desenvolvido por @alves.fharley8
-    </div>
-
-</body>
-</html>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const SUPABASE_URL = "https://cxxszoumbtkiblhsloaa.supabase.co";
 const SUPABASE_KEY = "sb_publishable_llJMC7hwi7aYWKtEXLwKTw_eUoNCalI";
+const $ = id => document.getElementById(id);
 
-let medicamentos = [];
-let filtroStatus = "todos";
-let modoAdmin = false;
+// A versão antiga guardava a senha no aparelho: apagar.
+try { localStorage.removeItem("senha"); localStorage.removeItem("email"); } catch (e) {}
 
-// ================= CARREGAR LISTA =================
-async function carregarMedicamentos() {
+const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+let meds = [], filtro = "todos", logado = false, estado = "carregando";
 
-    document.getElementById("loading").style.display = "block";
-
-    const response = await fetch(
-        `${SUPABASE_URL}/rest/v1/medicamentos?select=medicamento,apresentacao,status&order=medicamento.asc`,
-        {
-            headers: {
-                "apikey": SUPABASE_KEY,
-                "Content-Type": "application/json"
-            }
-        }
-    );
-
-    medicamentos = await response.json();
-
-    document.getElementById("loading").style.display = "none";
-
-    renderizarLista(medicamentos);
+const limpa = t => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+function avisar(t) { $("toast").textContent = t; $("toast").hidden = false; clearTimeout(avisar.t); avisar.t = setTimeout(() => $("toast").hidden = true, 4500); }
+function el(tag, classe, texto) { const e = document.createElement(tag); if (classe) e.className = classe; if (texto) e.textContent = texto; return e; }
+function confirmar(texto) {
+  return new Promise(ok => { const d = $("conf"); $("confTexto").textContent = texto; d.returnValue = "nao"; d.onclose = () => ok(d.returnValue === "sim"); d.showModal(); });
 }
 
-// ================= RENDER =================
-function renderizarLista(listaDados) {
-    const lista = document.getElementById("lista");
-    lista.innerHTML = "";
-
-    listaDados.forEach(item => {
-        const div = document.createElement("div");
-        div.className = "item";
-
-        if (modoAdmin) {
-            div.style.cursor = "pointer";
-
-            div.onclick = () => {
-                alterarStatus(item);
-            };
-        }
-
-        const classe = item.status === "Disponível" ? "disponivel" : "falta";
-
-        div.innerHTML = `
-            <strong>${item.medicamento}</strong><br>
-            ${item.apresentacao}<br>
-            <span class="${classe}">Status: ${item.status}</span>
-        `;
-
-        lista.appendChild(div);
-    });
+async function carregar() {
+  estado = "carregando"; desenhar();
+  try {
+    let todos = [];
+    for (let i = 0; ; i += 1000) {
+      const { data, error } = await db.from("medicamentos").select("id,medicamento,apresentacao,categoria,status")
+        .order("medicamento").order("id").range(i, i + 999);
+      if (error) throw error;
+      todos = todos.concat(data);
+      if (data.length < 1000) break;
+    }
+    meds = todos; estado = "ok";
+  } catch (e) { estado = "erro"; }
+  desenhar();
 }
 
-// ================= BUSCA =================
-document.getElementById("busca").addEventListener("input", function() {
-    aplicarFiltros();
+function desenhar() {
+  const area = $("cartoes"); area.textContent = "";
+  if (estado !== "ok") {
+    const a = el("div", "aviso", estado === "erro" ? "Não foi possível carregar os medicamentos. Verifique a internet. " : "Carregando medicamentos…");
+    if (estado === "erro") { const b = el("button", "azul", "Tentar novamente"); b.onclick = db ? carregar : () => location.reload(); a.append(el("br"), b); }
+    return area.append(a);
+  }
+  const t = limpa($("busca").value), admin = !$("painel").hidden;
+  const visiveis = meds.filter(m => (filtro === "todos" || m.status === filtro) && limpa((m.medicamento || "") + " " + (m.apresentacao || "")).includes(t));
+  if (!visiveis.length) area.append(el("div", "aviso", "Nenhum medicamento encontrado."));
+  for (const m of visiveis) {
+    const c = el("article", "card"), linha = el("div", "linha"), ok = m.status === "Disponível";
+    linha.append(el("span", ok ? "selo" : "selo falta", ok ? "✓ Disponível" : "✕ " + (m.status || "Sem status")));
+    if (admin) {
+      const acoes = el("span"), a = el("button", "", "Alterar"), x = el("button", "perigo", "Excluir");
+      a.onclick = () => alterar(m, a); x.onclick = () => excluir(m, x);
+      acoes.append(a, " ", x); linha.append(acoes);
+    }
+    c.append(el("strong", "", m.medicamento), el("small", "", m.apresentacao), linha);
+    area.append(c);
+  }
+}
+
+const nome = m => `${m.medicamento} (${m.apresentacao || "sem apresentação"})`;
+const FALHA = "Não foi possível confirmar a gravação. Verifique a internet e a conta de administrador, e recarregue a lista.";
+
+async function alterar(m, botao) {
+  const novo = m.status === "Disponível" ? "Em falta" : "Disponível";
+  if (!await confirmar(`Marcar ${nome(m)} como “${novo}”?`)) return;
+  botao.disabled = true;
+  const { data, error } = await db.from("medicamentos").update({ status: novo }).eq("id", m.id).select("id");
+  if (error || !data.length) { botao.disabled = false; return avisar(FALHA); }
+  m.status = novo; desenhar(); avisar("Situação salva.");
+}
+
+async function excluir(m, botao) {
+  if (!await confirmar(`Excluir ${nome(m)}? Essa ação não pode ser desfeita.`)) return;
+  botao.disabled = true;
+  const { data, error } = await db.from("medicamentos").delete().eq("id", m.id).select("id");
+  if (error || !data.length) { botao.disabled = false; return avisar(FALHA); }
+  meds = meds.filter(x => x.id !== m.id); desenhar(); avisar("Medicamento excluído.");
+}
+
+$("fNovo").onsubmit = async e => {
+  e.preventDefault();
+  const item = { medicamento: $("nMed").value.trim(), apresentacao: $("nAp").value.trim(), categoria: $("nCat").value.trim() || null, status: $("nSt").value };
+  if (!item.medicamento || !item.apresentacao) return avisar("Preencha o medicamento e a apresentação.");
+  if (estado !== "ok") return avisar("A lista ainda não carregou. Volte ao painel e tente novamente.");
+  if (meds.some(m => limpa(m.medicamento) === limpa(item.medicamento) && limpa(m.apresentacao) === limpa(item.apresentacao)))
+    return avisar("Esse medicamento já está cadastrado com essa apresentação.");
+  const botao = e.target.querySelector("button"); botao.disabled = true;
+  const { data, error } = await db.from("medicamentos").insert(item).select();
+  botao.disabled = false;
+  if (error || !data.length) return avisar(FALHA);
+  meds.push(data[0]); meds.sort((a, b) => (a.medicamento || "").localeCompare(b.medicamento || "", "pt-BR"));
+  e.target.reset(); location.hash = "admin"; avisar("Medicamento adicionado.");
+};
+
+$("fLogin").onsubmit = async e => {
+  e.preventDefault();
+  if (!db) return avisar("Sem conexão. Recarregue a página.");
+  const botao = e.target.querySelector("button"); botao.disabled = true;
+  const { error } = await db.auth.signInWithPassword({ email: $("email").value.trim(), password: $("senha").value });
+  botao.disabled = false;
+  if (error) return avisar("Não foi possível entrar. Confira e-mail, senha e internet.");
+  e.target.reset(); logado = true; mostrar();
+};
+
+$("sair").onclick = async () => {
+  await db.auth.signOut({ scope: "local" });
+  logado = false; location.hash = "inicio"; avisar("Você saiu do painel.");
+};
+
+function mostrar() {
+  let tela = location.hash.slice(1) || "inicio";
+  if (tela === "admin") tela = logado ? "painel" : "login";
+  if (tela === "novo" && !logado) tela = "login";
+  if (!["inicio", "lista", "login", "painel", "novo"].includes(tela)) tela = "inicio";
+  for (const id of ["inicio", "lista", "login", "painel", "novo"]) $(id).hidden = id !== tela;
+  const consulta = tela === "lista" || tela === "painel";
+  $("consulta").hidden = !consulta;
+  if (consulta) $(tela).append($("consulta"));
+  if (tela === "novo") { $("cats").textContent = ""; for (const c of new Set(meds.map(m => m.categoria).filter(Boolean))) $("cats").append(new Option(c)); }
+  desenhar(); scrollTo(0, 0);
+}
+
+document.querySelectorAll("[data-ir]").forEach(b => b.onclick = () => {
+  const destino = b.dataset.ir;
+  location.hash = destino;
+  if (db && (destino === "lista" || destino === "admin")) carregar();
 });
+document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
+  filtro = b.dataset.f;
+  document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  desenhar();
+});
+$("busca").oninput = desenhar;
+onhashchange = mostrar;
 
-// ================= ADMIN =================
-function abrirAdmin() {
-    const admin = document.getElementById("admin");
+(async () => {
+  if (db) {
+    const { data } = await db.auth.getSession(); logado = !!data.session;
+    db.auth.onAuthStateChange(evento => { if (evento === "SIGNED_OUT" && logado) { logado = false; mostrar(); } });
+    mostrar(); carregar();
+  } else { estado = "erro"; mostrar(); }
+})();
 
-    if (admin.style.display === "none") {
-        admin.style.display = "block";
-    } else {
-        admin.style.display = "none";
-    }
-}
-
-function filtrarStatus(status) {
-    filtroStatus = status;
-    aplicarFiltros();
-}
-
-function logout() {
-
-    token = null;
-    modoAdmin = false;
-
-    // 🔥 limpar dados salvos
-    localStorage.removeItem("email");
-    localStorage.removeItem("senha");
-
-    // 🔥 resetar painel admin
-    document.getElementById("admin").innerHTML = `
-        <h2>Painel Admin</h2>
-
-        <input type="text" id="email" placeholder="Email">
-        <input type="password" id="senha" placeholder="Senha">
-
-        <button onclick="login()">Entrar</button>
-    `;
-
-    alert("Logout realizado");
-
-    // 🔥 atualizar lista (remove modo admin)
-    renderizarLista(medicamentos);
-}
-
-function aplicarFiltros() {
-
-    const texto = document.getElementById("busca").value.toLowerCase();
-
-    let filtrados = medicamentos;
-
-    // 🔎 filtro por busca
-    if (texto) {
-        filtrados = filtrados.filter(item =>
-            item.medicamento.toLowerCase().includes(texto) ||
-            item.apresentacao.toLowerCase().includes(texto)
-        );
-    }
-
-    // 🎯 filtro por status
-    if (filtroStatus !== "todos") {
-        filtrados = filtrados.filter(item =>
-            item.status === filtroStatus
-        );
-    }
-
-    renderizarLista(filtrados);
-}
-
-// ================= LOGIN =================
-async function login() {
-
-    const email = document.getElementById("email").value;
-    const senha = document.getElementById("senha").value;
-
-    const response = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
-        method: "POST",
-        headers: {
-            "apikey": SUPABASE_KEY,
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            email: email,
-            password: senha
-        })
-    });
-
-    const data = await response.json();
-
-    if (data.access_token) {
-        token = data.access_token;
-        modoAdmin = true;
-
-        localStorage.setItem("email", email);
-        localStorage.setItem("senha", senha);
-        
-        alert("Login realizado com sucesso!");
-
-        document.getElementById("admin").innerHTML = `
-            <h2>Painel Admin</h2>
-            <p>Logado com sucesso ✅</p>
-            <button onclick="logout()">Sair</button>
-        `;
-
-        renderizarLista(medicamentos);
-
-    } else {
-        alert(data.error_description || "Erro no login");
-    }
-}
-
-carregarMedicamentos();
-
-const emailSalvo = localStorage.getItem("email");
-const senhaSalva = localStorage.getItem("senha");
-
-if (emailSalvo && senhaSalva) {
-    document.getElementById("email").value = emailSalvo;
-    document.getElementById("senha").value = senhaSalva;
-    login();
-}
-
-async function alterarStatus(item) {
-
-    if (!token) {
-        alert("Você precisa estar logado");
-        return;
-    }
-
-    const novo = item.status === "Disponível" ? "Em falta" : "Disponível";
-
-    const med = encodeURIComponent(item.medicamento);
-    const ap = encodeURIComponent(item.apresentacao);
-
-    const response = await fetch(
-        `${SUPABASE_URL}/rest/v1/medicamentos?medicamento=eq.${med}&apresentacao=eq.${ap}`,
-        {
-            method: "PATCH",
-            headers: {
-                "apikey": SUPABASE_KEY,
-                "Authorization": `Bearer ${token}`,
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                status: novo
-            })
-        }
-    );
-
-    if (response.ok) {
-
-        // 🔥 Atualização instantânea (igual app)
-        item.status = novo;
-        renderizarLista(medicamentos);
-
-    } else {
-        alert("Erro ao atualizar status");
-    }
-}
-
-if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("service-worker.js")
-        .then(() => console.log("Service Worker registrado"));
-}
-
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("service-worker.js");
 </script>
-
 </body>
 </html>
